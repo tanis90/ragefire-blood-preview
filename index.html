@@ -160,6 +160,8 @@ main>section{scroll-snap-align:start;scroll-snap-stop:normal}
 }
 
 /* 冒险背景：保留原文双栏，只在右侧加入指定边饰 */
+.background__head{margin-bottom:1.25rem}
+.background__quote{max-width:52rem;margin-bottom:clamp(2rem,4vw,3rem);padding-left:1.25rem;border-left:2px solid var(--rust);color:var(--muted);font-family:var(--serif);font-size:clamp(1rem,1.4vw,1.2rem);font-weight:400;line-height:1.9;letter-spacing:.02em;text-wrap:pretty}
 .background__grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .background__aside{display:flex;flex-direction:column;align-items:center;padding-left:0;border-left:0}
 .background__aside .tower{width:190px}
@@ -347,7 +349,8 @@ main>section{scroll-snap-align:start;scroll-snap-stop:normal}
 
   <section class="section section--paper" id="background" aria-labelledby="background-title">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num">01</span><div class="chapter-title-row"><h2 class="chapter-title" id="background-title">当你在卡尔斯坦区抬头仰视的时候，你会看到闪烁的光芒。但那不是星星，也不是天空。</h2><p class="chapter-sub">Sharn, City of Towers</p></div></header>
+      <header class="chapter-head background__head reveal"><span class="chapter-num">01</span><div class="chapter-title-row"><h2 class="chapter-title" id="background-title">众塔之城——萨恩</h2><p class="chapter-sub">Sharn, City of Towers</p></div></header>
+      <blockquote class="background__quote reveal"><p>“当你在卡尔斯坦区抬头仰视的时候，你会看到闪烁的光芒。但那不是星星，也不是天空。”</p></blockquote>
       <div class="background__grid">
         <div class="prose reveal">
           <p>萨恩是科瓦雷最时髦的城市，因坐拥万塔而被誉为“<span class="key">众塔之城</span>”。其冷酷的垂直结构将阶级划得分明：上层居民光鲜体面，对法律与议会充满信任；而汗水、血污、贫困、疲惫、疯狂、劳工、流民，以及最关键的——犯罪者，则一层层沉积在城市之根。</p>
