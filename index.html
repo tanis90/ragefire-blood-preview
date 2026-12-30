@@ -64,7 +64,8 @@ main>section{scroll-snap-align:start;scroll-snap-stop:normal}
 /* 奥法世界顶栏：字体与参考站一致 */
 .aw{position:sticky;top:0;z-index:70;height:var(--header-h);background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink);font-family:var(--header-font);letter-spacing:.015em}
 .aw__inner{width:100%;max-width:72rem;height:100%;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1.25rem}
-.aw__brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.125rem;font-weight:900}
+.aw__brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-size:1.125rem;font-weight:900}
+.aw__brand-mark{height:2.5rem;width:auto;display:block}
 .aw__nav{margin-left:auto;display:flex;align-items:center;gap:1.25rem}
 .aw__nav a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .125rem;border-bottom:2px solid transparent;font-size:1rem;font-weight:700}
 .aw__nav a:hover{border-bottom-color:currentColor}
@@ -301,7 +302,7 @@ main>section{scroll-snap-align:start;scroll-snap-stop:normal}
 <a class="skip" href="#main">跳到正文</a>
 <header class="aw">
   <div class="aw__inner">
-    <a class="aw__brand" href="https://arcanedesk.net/worlds/" target="_blank" rel="noopener noreferrer">ArcaneWorld</a>
+    <a class="aw__brand" href="https://arcanedesk.net/worlds/" target="_blank" rel="noopener noreferrer"><img class="aw__brand-mark" src="arcane-mark.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneWorld</span></a>
     <button class="aw__toggle" type="button" aria-expanded="false" aria-controls="aw-nav">菜单</button>
     <nav class="aw__nav" id="aw-nav" aria-label="奥法世界导航">
       <a href="https://arcanedesk.net/worlds/#worlds-faq" target="_blank" rel="noopener noreferrer">常见问题</a>
