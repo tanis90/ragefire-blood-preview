@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<!--
+《狂燃之血》宣传页 · 局部融合版
+基础：此前的单栏编辑式宣传页，不采用其他 Agent 版本的整页结构。
+局部样式：左侧 01–05 编号方块、塔楼边饰、帮派英文标题与图标、
+人物姓名栏、酒杯收尾、原 PDF 双色 RAGEFIRE BLOOD 标志。
+字体：Noto Serif SC / Songti SC；英文使用 Bodoni 斜体。
+颜色：羊皮纸 #EEECE4、深青 #3A5756、酒红 #460906、墨黑 #1D1D0F、
+橙金 #F78917、锈红 #A84121、灰青绿 #64A39F、香槟米色 #D8C398。
+结构：奥法世界单层顶栏；移动端菜单同时包含外部链接与模组目录。
+-->
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《狂燃之血》｜作者：月池</title>
+<meta name="description" content="《狂燃之血》，作者月池，基于 DND 2024 艾伯伦世界拓展。">
+<link rel="icon" href="data:,">
+<style>
+@font-face{
+  font-family:"Ragefire Bodoni";
+  src:url("狂燃之血-排版拟定版_插图/BodoniMT-Italic.ttf") format("truetype");
+  font-style:italic;
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Ragefire Kai";
+  src:url("狂燃之血-排版拟定版_插图/ChillKai.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+:root{
+  --paper:#EEECE4;--ink:#1D1D0F;--teal:#3A5756;--wine:#460906;
+  --orange:#F78917;--rust:#A84121;--sage:#64A39F;--champagne:#D8C398;
+  --muted:color-mix(in srgb,var(--ink) 68%,var(--paper));
+  --hairline:color-mix(in srgb,var(--ink) 28%,var(--paper));
+  --shadow:color-mix(in srgb,var(--ink) 15%,transparent);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif;
+  --latin:"Bodoni Moda","Bodoni 72","Bodoni MT",Didot,Georgia,serif;
+  --header-font:Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,"Microsoft YaHei",serif;
+  --page:1100px;--gutter:clamp(1.25rem,4vw,3rem);--section-y:clamp(4rem,8vw,7rem);
+  --header-h:4rem;--anchor:calc(var(--header-h) + 12px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:clamp(1rem,.95rem + .2vw,1.125rem);font-weight:600;line-height:1.95;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.1;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+::selection{background:var(--wine);color:var(--paper)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{width:min(var(--page),100% - var(--gutter) * 2);margin-inline:auto}
+section[id]{scroll-margin-top:var(--anchor)}
+main>section{scroll-snap-align:start;scroll-snap-stop:normal}
+.latin{font-family:var(--latin);font-style:italic;font-weight:400}
+.skip{position:absolute;top:-100px;left:1rem;z-index:120;padding:.7rem 1rem;background:var(--wine);color:var(--paper)}
+.skip:focus{top:.5rem}
+
+/* 奥法世界顶栏：字体与参考站一致 */
+.aw{position:sticky;top:0;z-index:70;height:var(--header-h);background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink);font-family:var(--header-font);letter-spacing:.015em}
+.aw__inner{width:100%;max-width:72rem;height:100%;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:1.25rem}
+.aw__brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.125rem;font-weight:900}
+.aw__nav{margin-left:auto;display:flex;align-items:center;gap:1.25rem}
+.aw__nav a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .125rem;border-bottom:2px solid transparent;font-size:1rem;font-weight:700}
+.aw__nav a:hover{border-bottom-color:currentColor}
+.aw__toggle{display:none;margin-left:auto;min-width:44px;min-height:44px;padding:.35rem .7rem;background:var(--paper);color:var(--ink);border:2px solid var(--ink);cursor:pointer;font-weight:700}
+.aw__toggle[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.aw__module-links{display:none}
+@media(max-width:860px){
+  .aw__toggle{display:inline-flex;align-items:center;justify-content:center}
+  .js .aw__nav{display:none}
+  .js .aw__nav.is-open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:100%;left:0;right:0;padding:.5rem 1.25rem 1rem;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .aw__module-links{display:flex;flex-direction:column;align-items:stretch;width:100%;margin-top:.5rem;padding-top:.5rem}
+  .aw__module-links strong{padding:.25rem .125rem;font-size:.75rem;letter-spacing:.2em}
+  .no-js .aw{height:auto;position:static}
+  .no-js .aw__inner{flex-wrap:wrap;padding-block:.5rem}
+  .no-js .aw__toggle{display:none}
+  .no-js .aw__nav{margin-left:0;flex-wrap:wrap}
+}
+
+/* 左侧编号方块 */
+.sidenav{display:none}
+@media(min-width:1280px){
+  .sidenav{position:fixed;left:1.1rem;top:50%;z-index:65;display:flex;flex-direction:column;gap:.7rem;transform:translate(-140%,-50%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
+  .sidenav.is-visible{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+  .sidenav::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--hairline);transform:translateX(-50%);z-index:-1}
+  .sidenav a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);font-family:var(--latin);font-size:1.05rem;font-style:italic;transition:transform .15s,background-color .15s,color .15s}
+  .sidenav a:hover{transform:translate(-1px,-1px)}
+  .sidenav a[aria-current="true"]{background:var(--wine);color:var(--paper);border-color:var(--wine)}
+}
+
+/* 通用按钮与章节 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.45rem;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--shadow);font-weight:700;letter-spacing:.08em;transition:transform .15s,box-shadow .15s,background-color .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow)}
+.btn--dark{background:var(--ink);color:var(--paper)}
+.btn--wine{background:var(--wine);color:var(--champagne);border-color:var(--champagne)}
+.btn--ghost{background:rgba(29,29,15,.35);color:var(--paper);border-color:var(--paper)}
+.section{position:relative;padding-block:var(--section-y)}
+.section--paper{background:var(--paper)}
+.section--teal{background:var(--teal);color:var(--champagne)}
+.section--wine{background:var(--wine);color:var(--champagne)}
+.section--ink{background:var(--ink);color:var(--champagne)}
+.chapter-head{margin-bottom:clamp(2rem,4vw,3.2rem)}
+.chapter-num{display:block;margin-bottom:.45rem;color:var(--rust);font-family:var(--latin);font-size:1.45rem;font-style:italic;line-height:1}
+.section--teal .chapter-num,.section--wine .chapter-num{color:var(--orange)}
+.chapter-title-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem}
+.chapter-title{font-size:clamp(1.85rem,3.4vw,2.75rem);font-weight:900;line-height:1.35;letter-spacing:.04em;color:var(--wine);text-align:left;text-wrap:wrap}
+.section--teal .chapter-title,.section--wine .chapter-title{color:var(--champagne)}
+.chapter-sub{margin-left:auto;padding-left:0;text-align:right;font-family:var(--latin);font-size:clamp(1.05rem,1.7vw,1.4rem);font-style:italic;font-weight:400;letter-spacing:.01em;line-height:1.4;color:#B3262D}
+.section--teal .chapter-sub,.section--wine .chapter-sub{color:#E25C4A}
+@media(max-width:640px){.chapter-title-row{flex-direction:column;align-items:flex-start}.chapter-sub{margin-left:0;text-align:left}}
+.prose p{text-indent:2em;text-wrap:pretty}
+.prose p+p{margin-top:.9em}
+.module-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.module-intro__text p{text-indent:0}
+.module-intro__text p+p{margin-top:.8em}
+.safety-note{margin:0;padding:1.2rem 1.4rem;background:color-mix(in srgb,var(--wine) 6%,var(--paper));border-left:3px solid var(--wine)}
+.safety-note h3{margin-bottom:.6rem;color:var(--wine);font-size:1.2rem;font-weight:900;letter-spacing:.08em}
+.safety-note p{font-size:1rem;line-height:1.85}
+.safety-note p+p{margin-top:.75rem}
+.section--teal .safety-note{background:rgba(29,29,15,.2);border-left-color:var(--orange)}
+.section--teal .safety-note h3{color:var(--orange)}
+@media(max-width:760px){.module-intro{grid-template-columns:1fr}}
+.background__grid .prose > p:first-child{text-indent:0}
+.background__grid .prose > p:first-child::first-letter{float:left;padding:.08em .16em .02em 0;color:var(--wine);font-family:var(--serif);font-size:clamp(3.2rem,6vw,5.2rem);font-weight:900;line-height:.82}
+.key{color:var(--wine);font-weight:700}
+
+/* 首屏：无字纯背景图 + 左侧标题组，与正文 1100px 内容线对齐 */
+.hero{position:relative;min-height:calc(100svh - var(--header-h));display:flex;align-items:center;overflow:hidden;background:#3A0503;color:var(--paper);isolation:isolate}
+.hero__media{position:absolute;inset:0;margin:0;z-index:-2}
+.hero__media img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 28%}
+.hero__scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,3,2,.82) 0%,rgba(14,3,2,.66) 34%,rgba(14,3,2,.3) 64%,rgba(14,3,2,.16) 100%),linear-gradient(180deg,rgba(14,3,2,.14) 0%,rgba(14,3,2,.24) 100%)}
+.hero__inner{position:relative;z-index:2;padding-block:clamp(3rem,7vw,5.5rem)}
+.hero__title{width:min(100%,clamp(300px,46vw,620px))}
+.hero__title img{position:relative;left:-2.56%;width:100%;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+.hero__byline{display:flex;align-items:center;gap:.65rem;margin-top:clamp(1.1rem,2.2vw,1.7rem);color:#FEFAF7;font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:700;letter-spacing:.08em;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.hero__byline::before{content:"";flex:none;width:.85em;height:.85em;background:#A90000;border-radius:50%}
+.hero__meta{margin-top:.6rem;color:#FEFAF7;font-size:clamp(.85rem,1.15vw,1rem);font-weight:500;letter-spacing:.025em;line-height:1.7;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:clamp(1.4rem,2.8vw,2.1rem)}
+.hero__actions .btn{min-width:180px;min-height:56px;padding:.75rem 1.35rem;border:2px solid var(--paper);box-shadow:none;font-weight:700;letter-spacing:.08em;transition:transform .15s,background-color .15s,color .15s}
+.hero__actions .btn:hover{transform:translateY(-1px)}
+.hero__actions .btn--dark{background:var(--wine);color:var(--champagne);border-color:var(--wine)}
+.hero__actions .btn--ghost{background:#48948A;color:var(--ink);border:0}
+.hero__actions .btn--dark:hover{background:#5D100C}
+.hero__actions .btn--ghost:hover{background:#5CA59C}
+@media(max-width:640px){
+  .hero{min-height:calc(100svh - var(--header-h))}
+  .hero__media{inset:0 0 -6% 0}
+  .hero__media img{object-position:62% 30%}
+  .hero__scrim{background:linear-gradient(180deg,rgba(14,3,2,.6) 0%,rgba(14,3,2,.48) 45%,rgba(14,3,2,.26) 100%)}
+  .hero__title{width:min(100%,360px)}
+  .hero__actions{gap:.7rem}
+  .hero__actions .btn{flex:1 1 50%;min-width:0;min-height:52px;padding:.65rem .9rem}
+}
+
+/* 冒险背景：保留原文双栏，只在右侧加入指定边饰 */
+.background__grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.background__aside{display:flex;flex-direction:column;align-items:center;padding-left:0;border-left:0}
+.background__aside .tower{width:190px}
+.rf-logo{width:88px;height:auto}
+
+/* 龙血 */
+.quote{max-width:44rem;padding-left:1.25rem;border-left:2px solid var(--orange);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.9;text-wrap:pretty}
+.quote cite{display:block;margin-top:.8rem;font-size:.85rem;font-style:normal;letter-spacing:.18em}
+.dragon__papers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-top:clamp(2.5rem,5vw,4rem)}
+.dragon__papers figure{margin:0}
+.dragon__papers img{width:100%;background:transparent;box-shadow:none}
+.dragon__papers figure:first-child img{transform:rotate(-1.2deg)}
+.dragon__papers figure:last-child img{transform:rotate(1deg)}
+@media (prefers-reduced-motion:no-preference){
+  .js .dragon__papers .paper--left.reveal,
+  .js .dragon__papers .paper--right.reveal{
+    opacity:0;
+    transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .55s ease;
+  }
+  .js .dragon__papers .paper--left.reveal{transform:translate(-90px,90px) rotate(-5deg)}
+  .js .dragon__papers .paper--right.reveal{transform:translate(90px,90px) rotate(5deg);transition-delay:.08s}
+  .js .dragon__papers .paper--left.reveal.is-in,
+  .js .dragon__papers .paper--right.reveal.is-in{opacity:1;transform:translate(0,0) rotate(0)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .js .dragon__papers .paper--left.reveal{transform:translate(-35px,60px) rotate(-3deg)}
+  .js .dragon__papers .paper--right.reveal{transform:translate(35px,60px) rotate(3deg)}
+  .js .dragon__papers .paper--left.reveal.is-in,
+  .js .dragon__papers .paper--right.reveal.is-in{transform:translate(0,0) rotate(0)}
+}
+.dragon__caption{margin-top:1.5rem;font-size:.75rem;letter-spacing:.2em}
+
+/* 帮派：四张黑帮卡牌叠放（点击/键盘把牌移到最上面） */
+.gangs-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem}
+.gangs-heading .chapter-head{flex:1}
+.gangs-emblem{width:64px;margin-bottom:clamp(2rem,4vw,3.2rem)}
+.gang-deck{
+  display:grid;justify-items:center;
+  padding-block:4.5rem 4rem;
+  --lift:0px;
+}
+.gang-card{
+  grid-area:1 / 1;
+  width:min(27%,340px);
+  padding:0;
+  background:transparent;
+  border:0;
+  transform-origin:50% 100%;
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--angle,0deg));
+  filter:drop-shadow(0 14px 18px rgba(29,29,15,.18));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease;
+  z-index:var(--z,1);
+  cursor:pointer;
+}
+.gang-card.is-active{
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--angle,0deg));
+  z-index:4;
+  filter:drop-shadow(0 22px 28px rgba(29,29,15,.24));
+  cursor:default;
+}
+.gang-card img{display:block;width:100%;height:auto;pointer-events:none}
+/* 无 JS 时退回纵向列表，四张牌全部可读 */
+.no-js .gang-deck{display:flex;flex-direction:column;gap:1.5rem;padding-block:0}
+.no-js .gang-card,.no-js .gang-card.is-active{width:100%;transform:none;z-index:auto;cursor:auto}
+
+/* 俱乐部 */
+.club__art{margin:0;overflow:hidden;background:var(--ink)}
+.club__art img{width:100%;height:clamp(260px,44vw,540px);object-fit:cover;object-position:50% 42%}
+.club__body{padding-block:var(--section-y)}
+.club__grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.club__text h2{margin-bottom:1.4rem}
+.tabs{position:relative}
+.tabs__panels{position:relative;margin-top:1rem;aspect-ratio:1.18}
+.tabs__panel{position:absolute;width:100%;margin:0;opacity:1;filter:none;clip-path:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,filter .25s}
+#panel-wine{left:0;top:0;z-index:1;transform:rotate(-4deg)}
+#panel-food{right:0;top:2rem;z-index:0;transform:rotate(3deg)}
+#panel-wine.is-active,#panel-food.is-active{z-index:3;opacity:1;filter:none;transform:translateY(-.35rem) rotate(0)}
+.menu-card{display:block;width:100%;padding:clamp(.4rem,1vw,.7rem);appearance:none;background:var(--paper);color:inherit;border:1px solid rgba(216,195,152,.55);box-shadow:7px 10px 22px rgba(0,0,0,.28);cursor:pointer;font:inherit;text-align:initial;-webkit-tap-highlight-color:transparent}
+.menu-card img{width:100%;pointer-events:none}
+@media(max-width:900px){.tabs__panels{margin-top:1.5rem}}
+
+/* 人物：只替换姓名栏和介绍竖线，立绘保持无框 */
+.npc-list{display:flex;flex-direction:column;gap:clamp(2.5rem,5vw,4rem)}
+.npc{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(1.75rem,5vw,4.5rem);align-items:center}
+.npc--reverse{grid-template-columns:minmax(0,1fr) minmax(200px,300px)}
+.npc--reverse .npc__portrait{grid-column:2;grid-row:1}
+.npc--reverse .npc__dossier{grid-column:1;grid-row:1}
+.npc__portrait{margin:0;background:none;border:0;box-shadow:none;padding:0}
+.npc__portrait img{width:100%;height:auto}
+.npc__num{display:block;margin-bottom:.45rem;color:color-mix(in srgb,var(--rust) 45%,transparent);font-family:var(--latin);font-size:1.35rem;font-style:italic;line-height:1}
+.npc__banner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem 1rem;padding:.65rem 1.1rem;background:var(--teal);color:var(--paper);box-shadow:4px 4px 0 var(--shadow)}
+.npc--daask .npc__banner{background:var(--wine)}
+.npc__name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem;font-size:clamp(1.25rem,2vw,1.6rem);font-weight:900;line-height:1.35;letter-spacing:.04em}
+.npc__name .latin{font-size:1rem;font-weight:400;color:var(--champagne)}
+.npc__faction{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--champagne)}
+.npc__bio{margin-top:1rem;padding-left:1.25rem;border-left:3px solid var(--teal)}
+.npc--daask .npc__bio{border-left-color:var(--wine)}
+.npc__bio p{text-wrap:pretty}
+.npc__bio p+p{margin-top:.75rem}
+
+/* 指定酒杯收尾 */
+.closing{position:relative;padding:clamp(4rem,7vw,5.5rem) var(--gutter);background:var(--paper);color:var(--ink);text-align:center;overflow:hidden}
+.closing::before{content:"RAGEFIRE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(29,29,15,.045);font-family:var(--latin);font-size:clamp(5rem,15vw,12rem);font-weight:700;letter-spacing:.12em;white-space:nowrap;pointer-events:none}
+.closing__inner{position:relative;z-index:2;max-width:42rem;margin:0 auto}
+.closing__goblet{width:54px;margin:0 auto 1rem}
+.closing__title{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:900;letter-spacing:.08em}
+.closing__meta{margin-top:.45rem;color:var(--muted);font-size:.9rem;font-weight:700;letter-spacing:.12em}
+.closing__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:1.7rem}
+.site-footer{padding:1.5rem 0;background:var(--ink);color:rgba(238,236,228,.68);font-size:.78rem}
+.site-footer__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.site-footer__right{display:flex;align-items:center;gap:1.25rem}
+.back-top{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.3rem .75rem;border:1px solid rgba(238,236,228,.3);color:var(--paper);font-weight:700;letter-spacing:.12em}
+.back-top:hover{border-color:var(--orange);color:var(--orange)}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}
+.js .reveal.is-in{opacity:1;transform:none}
+@media(max-width:900px){
+  .background__grid,.dragon__papers,.club__grid{grid-template-columns:1fr}
+  .gang-deck{padding-block:4rem 7rem;--lift:0px}
+  .gang-card{width:88%}
+  .background__aside{margin-top:2rem;padding:2rem 0 0;border-left:0;border-top:1px solid var(--hairline)}
+  .dragon__papers figure:first-child img,.dragon__papers figure:last-child img{transform:none}
+  .npc,.npc--reverse{grid-template-columns:1fr}
+  .npc--reverse .npc__portrait,.npc--reverse .npc__dossier{grid-column:auto;grid-row:auto}
+  .npc__portrait{max-width:320px}
+}
+@media(max-width:520px){
+  .gangs-heading{gap:1rem}
+  .gangs-emblem{width:50px}
+  .site-footer__right{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;scroll-snap-type:none}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="aw">
+  <div class="aw__inner">
+    <a class="aw__brand" href="https://arcanedesk.net/worlds/" target="_blank" rel="noopener noreferrer">ArcaneWorld</a>
+    <button class="aw__toggle" type="button" aria-expanded="false" aria-controls="aw-nav">菜单</button>
+    <nav class="aw__nav" id="aw-nav" aria-label="奥法世界导航">
+      <a href="https://arcanedesk.net/worlds/#worlds-faq" target="_blank" rel="noopener noreferrer">常见问题</a>
+      <a href="https://arcanedesk.net/worlds/avalonia/" target="_blank" rel="noopener noreferrer">联系我们</a>
+      <a href="https://arcanedesk.net/" target="_blank" rel="noopener noreferrer">奥法案台</a>
+      <a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a>
+      <div class="aw__module-links" aria-label="模组章节导航">
+        <strong>模组目录</strong>
+        <a href="#background">冒险背景</a>
+        <a href="#dragonblood">龙血</a>
+        <a href="#gangs">帮派介绍</a>
+        <a href="#club">铅轮俱乐部</a>
+        <a href="#characters">主要人物</a>
+        <a href="#about">使用前预警</a>
+        <a href="狂燃之血-排版拟定版.pdf" target="_blank" rel="noopener">获取模组</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<nav class="sidenav" aria-label="章节导航">
+  <a href="#background" aria-label="01 冒险背景" title="冒险背景">01</a>
+  <a href="#dragonblood" aria-label="02 龙血" title="龙血">02</a>
+  <a href="#gangs" aria-label="03 帮派介绍" title="帮派介绍">03</a>
+  <a href="#club" aria-label="04 铅轮俱乐部" title="铅轮俱乐部">04</a>
+  <a href="#characters" aria-label="05 主要人物" title="主要人物">05</a>
+  <a href="#about" aria-label="06 使用前预警" title="使用前预警">06</a>
+</nav>
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <figure class="hero__media" aria-hidden="true"><img src="狂燃之血-排版拟定版_插图/狂燃之血-首屏纯背景.png" width="1744" height="2448" fetchpriority="high" alt=""></figure>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <h1 class="hero__title" id="hero-title"><img src="狂燃之血-排版拟定版_插图/狂燃之血-首屏标题透明-高清.png" width="2656" height="1616" fetchpriority="high" alt="RAGEFIRE BLOOD，狂燃之血"></h1>
+      <p class="hero__byline">月池｜作品</p>
+      <p class="hero__meta">艾伯伦短篇冒险 D&amp;D 2024，适合3～4名5级左右的冒险者</p>
+      <div class="hero__actions">
+        <a class="btn btn--dark" href="https://arcanedesk.net/worlds/" target="_blank" rel="noopener noreferrer">下载世界</a>
+        <a class="btn btn--ghost" href="狂燃之血-排版拟定版.pdf" target="_blank" rel="noopener">获取模组</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="background" aria-labelledby="background-title">
+    <div class="wrap">
+      <header class="chapter-head reveal"><span class="chapter-num">01</span><div class="chapter-title-row"><h2 class="chapter-title" id="background-title">向上生长的城市，向下蔓延的火</h2><p class="chapter-sub">Sharn, City of Towers</p></div></header>
+      <div class="background__grid">
+        <div class="prose reveal">
+          <p>萨恩是科瓦雷最时髦的城市，因坐拥万塔而被誉为“<span class="key">众塔之城</span>”。其冷酷的垂直结构将阶级划得分明：上层居民光鲜体面，对法律与议会充满信任；而汗水、血污、贫困、疲惫、疯狂、劳工、流民，以及最关键的——犯罪者，则一层层沉积在城市之根。</p>
+          <p>主宰犯罪世界的是赫赫有名的<span class="key">波洛马氏族</span>。他们几乎垄断了全城见不得光的生意，贩毒正是其中利润最丰的一笔。直到怪物组成的帮派<span class="key">达斯克</span>发起进攻，一道裂痕自氏族的统治中生出——名为“<span class="key">龙血</span>”的危险毒品正在快速侵蚀萨恩，撕毁氏族的版图。</p>
+          <p>帮派间的纷争持续升级，毒瘾和暴力在人们的血液中沸腾，一蓬罪恶的火星撒向了萨恩的夜空。现在，是冒险者们登场的时候了——<span class="key">成为波洛马特工，亲手在每座塔的塔尖燃起炬火！</span></p>
+        </div>
+        <aside class="background__aside reveal" aria-label="萨恩，众塔之城">
+          <img class="tower" src="狂燃之血-排版拟定版_插图/p075_01.png" width="220" height="399" loading="lazy" alt="模组中的装饰塔楼线稿">
+          <img class="rf-logo" src="狂燃之血-排版拟定版_插图/狂燃之血-标志.png" width="282" height="174" loading="lazy" alt="RAGEFIRE BLOOD">
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--teal" id="dragonblood" aria-labelledby="dragonblood-title">
+    <div class="wrap">
+      <header class="chapter-head reveal"><span class="chapter-num">02</span><div class="chapter-title-row"><h2 class="chapter-title" id="dragonblood-title">龙血</h2><p class="chapter-sub">Dragon’s Blood</p></div></header>
+      <blockquote class="quote reveal"><p>“我们大多数人都害怕痛苦情绪带来的地狱体验，而成瘾者们害怕如果没有成瘾药物，他们就会被永远困在地狱里。这种逃避痛苦的渴望让人付出了恐怖的代价。”</p><cite>——《空洞之心》</cite></blockquote>
+      <div class="dragon__papers">
+        <figure class="paper--left reveal"><img src="狂燃之血-排版拟定版_插图/p006_01_透明.png" width="1419" height="1008" loading="lazy" alt="《布雷兰之声》报纸：血瘾者的龙血之毒"></figure>
+        <figure class="paper--right reveal"><img src="狂燃之血-排版拟定版_插图/p006_02_透明.png" width="1431" height="1035" loading="lazy" alt="《布雷兰之声》报纸：药物带来的冲动？"></figure>
+      </div>
+      <p class="dragon__caption">《布雷兰之声》</p>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="gangs" aria-labelledby="gangs-title">
+    <div class="wrap">
+      <div class="gangs-heading">
+        <header class="chapter-head reveal"><span class="chapter-num">03</span><div class="chapter-title-row"><h2 class="chapter-title" id="gangs-title">“我一直想当个黑帮”</h2><p class="chapter-sub">I Always Wanted to Be a Gangster.</p></div></header>
+        <img class="gangs-emblem reveal" src="狂燃之血-排版拟定版_插图/p029_01.png" width="220" height="233" loading="lazy" alt="模组中的帮派装饰图标">
+      </div>
+      <div class="gang-deck reveal">
+        <article class="gang-card is-active" tabindex="0" role="button" aria-label="将波洛马氏族卡牌置顶">
+          <img src="波洛马氏族-扑克牌.png" width="1000" height="1400" loading="lazy" alt="波洛马氏族酒红色扑克牌">
+        </article>
+        <article class="gang-card" tabindex="0" role="button" aria-label="将达斯克卡牌置顶">
+          <img src="达斯克-扑克牌.png" width="1000" height="1400" loading="lazy" alt="达斯克酒红色扑克牌">
+        </article>
+        <article class="gang-card" tabindex="0" role="button" aria-label="将暴君会卡牌置顶">
+          <img src="暴君会-扑克牌.png" width="1000" height="1400" loading="lazy" alt="暴君会深青绿扑克牌">
+        </article>
+        <article class="gang-card" tabindex="0" role="button" aria-label="将塔卡南家族卡牌置顶">
+          <img src="塔卡南家族-扑克牌.png" width="1000" height="1400" loading="lazy" alt="塔卡南家族深青绿扑克牌">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--wine" id="club" aria-labelledby="club-title">
+    <figure class="club__art"><img src="狂燃之血-排版拟定版_插图/p030_01.jpg" width="1600" height="1200" loading="lazy" alt="夜色中的铅轮俱乐部，蓝色建筑上亮着 LEADWHEEL CLUB 招牌"></figure>
+    <div class="wrap club__body">
+      <div class="club__grid">
+        <div class="club__text prose">
+          <header class="chapter-head reveal"><span class="chapter-num">04</span><div class="chapter-title-row"><h2 class="chapter-title" id="club-title">铅轮俱乐部</h2><p class="chapter-sub">Leadwheel Club</p></div></header>
+          <p class="reveal">“铅轮俱乐部高高悬挂的招牌主体，是从某台起重机上拆下来的巨大吊轮，紧贴墙面，如同黑白画报里冷淡地呼唤着人的月亮。喧腾的酒吧街中，四邻都是欢愉场所，变形者浴场的回头客最多。它们听取客人各种离奇要求时的温厚耐心，和服务起来时的狂野奔放判若两人。狂飙的单人载具在街巷间飞蹿，给维修和改装飞行载具的驿站带来了整条街上最火爆的生意和最猴急的客人。街巷笼罩在一片烟味中，每个拐角都有几张形状各异的嘴，在浑浊的云雾后衔着时明时灭的火星。”</p>
+        </div>
+        <div class="tabs reveal">
+          <div class="tabs__panels" aria-label="点击酒单或菜单将其放到最上面">
+            <div class="tabs__panel is-active" id="panel-wine" aria-label="酒单" aria-hidden="false">
+              <button class="menu-card" type="button" data-target="panel-wine" aria-label="把酒单放到最上面"><img src="狂燃之血-排版拟定版_插图/铅轮俱乐部酒单.png" width="1630" height="1150" alt="铅轮俱乐部酒单与酒壶线稿"></button>
+            </div>
+            <div class="tabs__panel" id="panel-food" aria-label="菜单" aria-hidden="true">
+              <button class="menu-card" type="button" data-target="panel-food" aria-label="把菜单放到最上面" tabindex="-1"><img src="狂燃之血-排版拟定版_插图/铅轮俱乐部菜单.png" width="1632" height="1158" alt="铅轮俱乐部餐厅菜单与餐具线稿"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="characters" aria-labelledby="characters-title">
+    <div class="wrap">
+      <header class="chapter-head reveal"><span class="chapter-num">05</span><div class="chapter-title-row"><h2 class="chapter-title" id="characters-title">主要人物</h2><p class="chapter-sub">Dramatis Personae</p></div></header>
+      <div class="npc-list">
+        <article class="npc reveal">
+          <figure class="npc__portrait"><img src="狂燃之血-排版拟定版_插图/p018_01.png" width="670" height="1005" loading="lazy" alt="布丽吉塔·斯梅德立绘"></figure>
+          <div class="npc__dossier"><span class="npc__num">01</span><div class="npc__banner"><h3 class="npc__name">布丽吉塔·斯梅德 <span class="latin">Brigitta Smed</span></h3><span class="npc__faction">波洛马</span></div><div class="npc__bio"><p>氏族干部，据点专用的奇械师，驻扎在氏族的商店区据点，替伊莱拉打理部分事务。</p><p>总是表现得稳重可靠，但根据与她共事之人的说法，在她身边总有一种奇怪的压抑感，像是坐在一枚震动式触发的炸弹上。</p></div></div>
+        </article>
+        <article class="npc npc--reverse reveal">
+          <figure class="npc__portrait"><img src="狂燃之血-排版拟定版_插图/p060_01.png" width="670" height="948" loading="lazy" alt="伊莱拉·波洛马立绘"></figure>
+          <div class="npc__dossier"><span class="npc__num">02</span><div class="npc__banner"><h3 class="npc__name">伊莱拉·波洛马 <span class="latin">Ilyra Boromar</span></h3><span class="npc__faction">波洛马</span></div><div class="npc__bio"><p>波洛马氏族的接班者，族长赛丹与医疗龙纹家族后裔玛拉的长女，时任下层杜拉的议员。近年她一直在为洗白波洛马氏族的产业奔走。</p><p>在美化叙事和转移重心上是绝对的高手，很少会说出带有私人情绪的话。尽管议会中有人锲而不舍地散播着女士暴虐无礼的传言，但实际上她显得相当聪明和谦虚。</p></div></div>
+        </article>
+        <article class="npc npc--daask reveal">
+          <figure class="npc__portrait"><img src="狂燃之血-排版拟定版_插图/p037_01.png" width="670" height="948" loading="lazy" alt="萨罗立绘"></figure>
+          <div class="npc__dossier"><span class="npc__num">03</span><div class="npc__banner"><h3 class="npc__name">萨罗 <span class="latin">Saro</span></h3><span class="npc__faction">达斯克</span></div><div class="npc__bio"><p>达斯克新人、幻身灵调酒师，和大多数人有着不浅的交情。凭借出色的变形能力，他为俱乐部搞定了“酒水”进城的工作。</p><p>说话有点直白和冒犯的直男，又有点讨好型，这两个 tag 居然能同时在一个人身上出现。可不是萨罗自视清高，调酒师这份工作属实没什么好做的。他一直笃定卡瓦拉女士器重他是因为他杰出的幻形能力。</p></div></div>
+        </article>
+        <article class="npc npc--reverse npc--daask reveal">
+          <figure class="npc__portrait"><img src="狂燃之血-排版拟定版_插图/p055_02.png" width="670" height="1005" loading="lazy" alt="哈拉许立绘"></figure>
+          <div class="npc__dossier"><span class="npc__num">04</span><div class="npc__banner"><h3 class="npc__name">哈拉许 <span class="latin">Harash</span></h3><span class="npc__faction">达斯克</span></div><div class="npc__bio"><p>卡瓦拉最信任的心腹之一，毒贩多眼的赞助人和兄弟。他掌管着俱乐部后场和底层制药间，是这里说一不二的人物。</p><p>是位冷酷而缺乏感情的毒枭，和“金石之声”同为愤恨的使徒。他曾在卓姆的卡萨克卓尔担任祭司，遭同族陷害在监狱中耗尽青春。出狱后，他费尽心思寻得并手刃了仇人，而后毁去了美杜莎一族最珍视的美貌，以此抹消痕迹，跟过去两清。</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--teal section--about" id="about" aria-labelledby="about-title">
+    <figure class="club__art"><img src="狂燃之血-排版拟定版_插图/p013_01.jpg" width="1600" height="1067" loading="lazy" alt="众塔之城萨恩：橙金色天空下，红色起重机与钢铁塔架向高处延伸"></figure>
+    <div class="wrap club__body">
+      <header class="chapter-head reveal"><span class="chapter-num">06</span><div class="chapter-title-row"><h2 class="chapter-title" id="about-title">使用前预警</h2><p class="chapter-sub">Content Warning</p></div></header>
+      <aside class="safety-note reveal" aria-label="使用前预警">
+        <p>本模组含有一定的血腥残忍、低俗冒犯及药物使用情节。如您对此类内容感到不舒服，可以随时停下来，或者在由您主持的游戏中对上述内容进行修改。</p>
+        <p>本模组涵盖大量剧情及交涉内容，推荐偏好扮演的玩家游玩。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="closing" id="get" aria-labelledby="closing-title">
+    <div class="closing__inner reveal">
+      <img class="closing__goblet" src="狂燃之血-排版拟定版_插图/p058_01.png" width="220" height="335" loading="lazy" alt="模组中的圣杯线稿">
+      <h2 class="closing__title" id="closing-title">《狂燃之血》</h2>
+      <p class="closing__meta">作者：月池 · 基于 DND 2024 艾伯伦世界拓展</p>
+      <div class="closing__actions">
+        <a class="btn btn--dark" href="https://arcanedesk.net/worlds/" target="_blank" rel="noopener noreferrer">下载世界</a>
+        <a class="btn" href="狂燃之血-排版拟定版.pdf" target="_blank" rel="noopener">获取模组</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>《狂燃之血》 · 作者：月池 · 基于 DND 2024 艾伯伦世界拓展</p>
+    <div class="site-footer__right">
+      <img class="rf-logo" src="狂燃之血-排版拟定版_插图/狂燃之血-标志.png" width="282" height="174" loading="lazy" alt="RAGEFIRE BLOOD">
+      <a class="back-top" href="#home">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+  var doc=document,root=doc.documentElement;
+  root.classList.remove('no-js');root.classList.add('js');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sidenav=doc.querySelector('.sidenav');
+  function syncSideNav(){if(sidenav)sidenav.classList.toggle('is-visible',window.scrollY>80)}
+  window.addEventListener('scroll',syncSideNav,{passive:true});
+  syncSideNav();
+  var toggle=doc.querySelector('.aw__toggle'),nav=doc.getElementById('aw-nav');
+  function closeNav(){toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}
+  toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',open?'false':'true');nav.classList.toggle('is-open',!open)});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeNav()});
+  doc.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('is-open')){closeNav();toggle.focus()}});
+  window.addEventListener('resize',function(){if(innerWidth>860)closeNav()});
+
+  var menuPanels=Array.prototype.slice.call(doc.querySelectorAll('.tabs__panel'));
+  var menuCards=Array.prototype.slice.call(doc.querySelectorAll('.menu-card'));
+  function activateMenu(panel){
+    menuPanels.forEach(function(item){
+      var selected=item===panel;
+      item.hidden=false;
+      item.classList.toggle('is-active',selected);
+      item.setAttribute('aria-hidden',selected?'false':'true');
+      item.querySelector('.menu-card').tabIndex=selected?0:-1;
+    });
+  }
+  menuCards.forEach(function(card){
+    card.addEventListener('click',function(){activateMenu(doc.getElementById(card.dataset.target))});
+    card.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      e.preventDefault();
+      var nextId=card.dataset.target==='panel-wine'?'panel-food':'panel-wine';
+      activateMenu(doc.getElementById(nextId));
+      doc.querySelector('#'+nextId+' .menu-card').focus();
+    });
+  });
+
+  var links=Array.prototype.slice.call(doc.querySelectorAll('.sidenav a, .aw__module-links a[href^="#"]'));
+  var sections=links.map(function(a){return a.getAttribute('href')}).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(h){return doc.querySelector(h)}).filter(Boolean);
+  function current(id){links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)current(e.target.id)})},{rootMargin:'-35% 0px -55% 0px',threshold:0});
+    sections.forEach(function(s){spy.observe(s)});
+    var reveals=Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+    if(reduce){reveals.forEach(function(el){el.classList.add('is-in')})}else{
+      var fade=new IntersectionObserver(function(entries,obs){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');obs.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.06});
+      reveals.forEach(function(el){fade.observe(el)})
+    }
+  }else{doc.querySelectorAll('.reveal').forEach(function(el){el.classList.add('is-in')})}
+})();
+</script>
+<script>
+/* 帮派卡牌：点击或键盘把牌移到最上面；层叠用 z-index 与不透明纸面，不靠透明度 */
+(function(){
+  'use strict';
+  var doc=document;
+  var deck=doc.querySelector('.gang-deck');
+  if(!deck)return;
+  var cards=Array.prototype.slice.call(deck.querySelectorAll('.gang-card'));
+  if(cards.length<2)return;
+  var mq=window.matchMedia('(max-width:900px)');
+  var SLOTS={
+    wide:[{a:'-5deg',x:'-125%',y:'10px',z:1},{a:'-1deg',x:'-42%',y:'26px',z:2},{a:'1deg',x:'42%',y:'0px',z:1},{a:'5deg',x:'125%',y:'18px',z:2}],
+    narrow:[{a:'-3deg',x:'-6%',y:'0px',z:1},{a:'1deg',x:'3%',y:'36px',z:2},{a:'-1deg',x:'-2%',y:'72px',z:1},{a:'3deg',x:'5%',y:'108px',z:2}]
+  };
+  var active=cards[0];
+
+  function layout(){
+    var slots=mq.matches?SLOTS.narrow:SLOTS.wide;
+    cards.forEach(function(c,i){
+      var s=slots[i];
+      c.style.setProperty('--angle',s.a);
+      c.style.setProperty('--dx',s.x);
+      c.style.setProperty('--dy',s.y);
+      c.style.setProperty('--z',String(s.z));
+      c.classList.remove('is-active');
+      c.removeAttribute('aria-current');
+    });
+    active.style.setProperty('--angle','0deg');
+    active.style.setProperty('--z','4');
+    active.classList.add('is-active');
+    active.setAttribute('aria-current','true');
+  }
+
+  function pick(card){
+    if(!card||card===active)return;
+    active=card;
+    layout();
+  }
+
+  cards.forEach(function(card,i){
+    card.addEventListener('click',function(){pick(card)});
+    card.addEventListener('focus',function(){pick(card)});
+    card.addEventListener('keydown',function(e){
+      var k=e.key;
+      if(k==='Enter'||k===' '||k==='Spacebar'){e.preventDefault();pick(card)}
+      else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();cards[(i-1+cards.length)%cards.length].focus()}
+      else if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();cards[(i+1)%cards.length].focus()}
+    });
+  });
+
+  if(mq.addEventListener)mq.addEventListener('change',layout);
+  else if(mq.addListener)mq.addListener(layout);
+  layout();
+})();
+</script>
+</body>
+</html>
